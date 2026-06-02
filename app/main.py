@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.v1.router import v1_router
 from app.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
@@ -19,6 +20,7 @@ def create_app() -> FastAPI:
 
     register_middleware(app)
     register_exception_handlers(app)
+    app.include_router(v1_router)
 
     @app.get("/healthz", tags=["health"])
     def healthz() -> dict[str, str]:
